@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_game"
+    android:padding="14dp">
+
+    <!-- Titre -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/titre_jeu"
+        android:textColor="@color/primary_game"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.12"
+        android:gravity="center"
+        android:padding="8dp"/>
+
+    <!-- Joueur actuel -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="12dp"
+        android:background="@drawable/bg_carte">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_tour"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.12"/>
+
+        <TextView
+            android:id="@+id/txtTour"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Alice (BLANC)"
+            android:textColor="@color/primary_game"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="4dp"/>
+
+    </LinearLayout>
+
+    <!-- Mode de jeu -->
+    <TextView
+        android:id="@+id/txtMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_mode"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingBottom="6dp"/>
+
+    <!-- Damier -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="360dp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="14dp"
+        android:orientation="vertical"
+        android:padding="3dp"
+        android:background="@drawable/bg_damier">
+
+        <GridLayout
+            android:id="@+id/damier"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:columnCount="10"
+            android:rowCount="10"/>
+
+    </LinearLayout>
+
+    <!-- Titre historique -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/label_historique"
+        android:textColor="@color/primary_game"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.06"
+        android:paddingBottom="8dp"/>
+
+    <!-- Historique -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:background="@drawable/bg_carte">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listeDeplacements"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="6dp"/>
+
+    </LinearLayout>
+
+    <!-- Navigation -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingTop="12dp">
+
+        <Button
+            android:id="@+id/btnPrecedent"
+            android:layout_width="58dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/btn_precedent"
+            app:icon="@drawable/ic_arrow_back"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconTint="@color/white"
+            app:cornerRadius="12dp"
+            app:backgroundTint="@color/primary_game"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"/>
+
+        <TextView
+            android:id="@+id/txtPosition"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="0 / 0"
+            android:textColor="@color/text_game"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:paddingHorizontal="28dp"/>
+
+        <Button
+            android:id="@+id/btnSuivant"
+            android:layout_width="58dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/btn_suivant"
+            app:icon="@drawable/ic_arrow_forward"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconTint="@color/white"
+            app:cornerRadius="12dp"
+            app:backgroundTint="@color/primary_game"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"/>
+
+    </LinearLayout>
+
+</LinearLayout>

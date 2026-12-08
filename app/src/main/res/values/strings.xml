@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Dames</string>
+    <string name="titre_jeu">JEU DE DAMES</string>
+    <string name="symbole_accueil">♟</string>
+    <string name="symbole_dame">♛</string>
+    <string name="sous_titre_accueil">Une partie entre deux joueurs</string>
+    <string name="titre_preparation">Préparer la partie</string>
+    <string name="label_joueur_blanc">JOUEUR BLANC</string>
+    <string name="label_joueur_noir">JOUEUR NOIR</string>
+    <string name="hint_nom_blanc">Nom du joueur blanc</string>
+    <string name="hint_nom_noir">Nom du joueur noir</string>
+    <string name="btn_commencer">Commencer la partie</string>
+    <string name="erreur_nom_blanc">Le nom du joueur blanc est obligatoire.</string>
+    <string name="erreur_nom_noir">Le nom du joueur noir est obligatoire.</string>
+    <string name="label_tour">C\'EST AU TOUR DE</string>
+    <string name="txt_tour">Tour de %1$s (%2$s)</string>
+    <string name="label_historique">HISTORIQUE DES COUPS</string>
+    <string name="txt_mode_consultation">Mode consultation : impossible de jouer</string>
+    <string name="txt_mode_en_cours">Partie en cours</string>
+    <string name="txt_position">%1$d / %2$d</string>
+    <string name="txt_numero_coup">%1$d.</string>
+    <string name="txt_joueur_blanc">%1$s (Blanc)</string>
+    <string name="txt_joueur_noir">%1$s (Noir)</string>
+    <string name="btn_precedent">Coup précédent</string>
+    <string name="btn_suivant">Coup suivant</string>
+    <string name="titre_fin_partie">Fin de la partie !</string>
+    <string name="msg_fin_partie">Félicitations %1$s ! Vous avez gagné.</string>
+    <string name="btn_nouvelle_partie">Nouvelle partie</string>
+</resources>

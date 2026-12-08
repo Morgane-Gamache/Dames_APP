@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/itemDeplacement"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="4dp"
+    android:background="@drawable/item_historique">
+
+    <TextView
+        android:id="@+id/txtNumeroCoup"
+        android:layout_width="32dp"
+        android:layout_height="wrap_content"
+        tools:text="1."
+        android:textColor="@color/text_secondary"
+        android:textStyle="bold"
+        android:textSize="13sp"/>
+
+    <TextView
+        android:id="@+id/txtNomJoueur"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        tools:text="Alice (Blanc)"
+        android:textColor="@color/text_game"
+        android:textSize="14sp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:id="@+id/txtNotation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="32-28"
+        android:textColor="@color/primary_game"
+        android:textSize="15sp"
+        android:textStyle="bold"/>
+
+</LinearLayout>
