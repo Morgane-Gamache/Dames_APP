@@ -13,7 +13,7 @@
     <string name="erreur_nom_blanc">Le nom du joueur blanc est obligatoire.</string>
     <string name="erreur_nom_noir">Le nom du joueur noir est obligatoire.</string>
     <string name="label_tour">C\'EST AU TOUR DE</string>
-    <string name="txt_tour">Tour de %1$s (%2$s)</string>
+    <string name="txt_tour">%1$s (%2$s)</string>
     <string name="label_historique">HISTORIQUE DES COUPS</string>
     <string name="txt_mode_consultation">Mode consultation : impossible de jouer</string>
     <string name="txt_mode_en_cours">Partie en cours</string>
@@ -21,6 +21,7 @@
     <string name="txt_numero_coup">%1$d.</string>
     <string name="txt_joueur_blanc">%1$s (Blanc)</string>
     <string name="txt_joueur_noir">%1$s (Noir)</string>
+    <string name="txt_notation_noir">(%1$s)</string>
     <string name="btn_precedent">Coup précédent</string>
     <string name="btn_suivant">Coup suivant</string>
     <string name="titre_fin_partie">Fin de la partie !</string>

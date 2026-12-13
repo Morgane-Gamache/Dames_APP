@@ -1,4 +1,4 @@
-package cstjean.mobile.jeu;
+package cstjean.mobile.dames.jeu;
 
 import junit.framework.TestCase;
 
@@ -101,6 +101,18 @@ public class TestDamier extends TestCase {
         assertNull(damier.getPion(22));
         assertEquals(Pion.Couleur.BLANC, damier.getPion(18).getCouleur());
         assertEquals(39, damier.getNombrePions());
+    }
+
+    /**
+     * Teste qu'on ne peut pas déplacer une case vide.
+     */
+    public void testDeplacerCaseVide() {
+        try {
+            damier.deplacer(new Deplacement(25, 20));
+            fail("La case 25 est vide.");
+        } catch (IllegalArgumentException e) {
+            //
+        }
     }
 
     /**

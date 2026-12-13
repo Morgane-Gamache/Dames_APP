@@ -5,9 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-
 import androidx.fragment.app.Fragment;
-
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -15,16 +13,14 @@ import com.google.android.material.textfield.TextInputLayout;
  * Fragment d'accueil : saisie des noms des deux joueurs.
  */
 public class AccueilFragment extends Fragment {
-
+    /** La zone de saisie du nom du joueur blanc. */
     private TextInputLayout layoutNomBlanc;
+    /** La zone de saisie du nom du joueur noir. */
     private TextInputLayout layoutNomNoir;
+    /** Le champ du nom du joueur blanc. */
     private TextInputEditText nomBlanc;
+    /** Le champ du nom du joueur noir. */
     private TextInputEditText nomNoir;
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-    }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,

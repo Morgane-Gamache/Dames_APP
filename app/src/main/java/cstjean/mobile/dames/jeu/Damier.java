@@ -144,12 +144,17 @@ public class Damier {
     }
 
     /**
-     * Fait le déplacment. Gére la logique de retrait et de promotion.
+     * Fait le déplacement. Gère la logique de retrait et de promotion.
      *
      * @param deplacement Le déplacement à effectuer.
+     * @throws IllegalArgumentException s'il n'y a aucune pièce sur la case de départ.
      */
     public void deplacer(Deplacement deplacement) {
         Pion pion = pions.remove(deplacement.getDepart());
+
+        if (pion == null) {
+            throw new IllegalArgumentException("Aucune pièce sur la case " + deplacement.getDepart() + ".");
+        }
 
         if (deplacement.estPrise()) {
             pions.remove(deplacement.getPrise());

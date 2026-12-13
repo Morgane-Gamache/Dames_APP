@@ -84,7 +84,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/label_tour"
                 android:textColor="@color/text_secondary"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.12"/>
 

@@ -1,4 +1,4 @@
-package cstjean.mobile.jeu;
+package cstjean.mobile.dames.jeu;
 
 import java.util.List;
 

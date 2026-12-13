@@ -3,14 +3,16 @@ package cstjean.mobile.dames;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import cstjean.mobile.dames.jeu.Deplacement;
-
+/**
+ * Adapter de la liste des déplacements joués.
+ *
+ * @author Morgane Gamache, Ian LeBlanc
+ */
 public class DeplacementListAdapter extends RecyclerView.Adapter<DeplacementViewHolder> {
+    /** Le singleton qui contient l'historique des déplacements. */
     private final SingletonDames singletonDames = SingletonDames.getInstance();
 
     @NonNull
@@ -31,37 +33,5 @@ public class DeplacementListAdapter extends RecyclerView.Adapter<DeplacementView
     @Override
     public int getItemCount() {
         return singletonDames.getNbDeplacements();
-    }
-}
-
-class DeplacementViewHolder extends RecyclerView.ViewHolder {
-    private final TextView txtNumero;
-    private final TextView txtNom;
-    private final TextView txtNotation;
-
-    DeplacementViewHolder(@NonNull View itemView) {
-        super(itemView);
-        txtNumero = itemView.findViewById(R.id.txtNumeroCoup);
-        txtNom = itemView.findViewById(R.id.txtNomJoueur);
-        txtNotation = itemView.findViewById(R.id.txtNotation);
-    }
-
-    void bindDeplacement(Deplacement deplacement, int position, String nomBlanc, String nomNoir, int positionActuelle) {
-        boolean joueurBlanc = position % 2 == 0;
-        int idNom = joueurBlanc ? R.string.txt_joueur_blanc : R.string.txt_joueur_noir;
-
-        txtNumero.setText(itemView.getContext().getString(R.string.txt_numero_coup, position / 2 + 1));
-        txtNom.setText(itemView.getContext().getString(idNom, joueurBlanc ? nomBlanc : nomNoir));
-        txtNotation.setText(deplacement.toString());
-
-        int couleur;
-        if (position == positionActuelle - 1) {
-            couleur = R.color.history_selected;
-        } else if (joueurBlanc) {
-            couleur = R.color.history_even;
-        } else {
-            couleur = R.color.history_odd;
-        }
-        itemView.setBackgroundColor(itemView.getContext().getColor(couleur));
     }
 }

@@ -11,46 +11,70 @@ import android.widget.FrameLayout;
 import android.widget.GridLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.google.android.material.button.MaterialButton;
-
-import java.util.ArrayList;
-import java.util.List;
-
 import cstjean.mobile.dames.jeu.Dame;
 import cstjean.mobile.dames.jeu.Damier;
 import cstjean.mobile.dames.jeu.Deplacement;
 import cstjean.mobile.dames.jeu.Joueur;
 import cstjean.mobile.dames.jeu.Pion;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Fragment de la partie : damier, historique des coups et navigation.
  */
 public class PartieFragment extends Fragment {
+    /** La clé pour conserver la case sélectionnée lors d'une rotation. */
+    private static final String KEY_POSITION_SELECTIONNEE = "positionselectionnee";
 
+    /** La grille qui affiche le damier. */
     private GridLayout damier;
+    /** Le texte qui indique à qui est le tour. */
     private TextView txtTour;
+    /** Le texte qui indique le mode (partie en cours ou consultation). */
     private TextView txtMode;
+    /** Le texte qui indique la position dans l'historique. */
     private TextView txtPosition;
+    /** Le bouton pour revenir au coup précédent. */
     private Button btnPrecedent;
+    /** Le bouton pour aller au coup suivant. */
     private Button btnSuivant;
+    /** La liste des déplacements joués. */
     private RecyclerView listeDeplacements;
+    /** L'adapter de la liste des déplacements. */
     private DeplacementListAdapter adapterDeplacement;
 
+    /** Le singleton qui contient la partie en cours. */
     private final SingletonDames singletonDames = SingletonDames.getInstance();
+    /** La case de la pièce sélectionnée (0 si aucune). */
     private int positionSelectionnee = 0;
+    /** Les cases où la pièce sélectionnée peut se déplacer. */
     private final List<Integer> deplacementsPossibles = new ArrayList<>();
+    /** L'activité qui fournit les noms des joueurs. */
     private Callbacks callbacks = null;
+    /** Le dialogue de fin de partie (null s'il n'est pas affiché). */
+    private AlertDialog dialogueFin = null;
 
+    /**
+     * Ce que l'activité doit fournir au fragment.
+     */
     interface Callbacks {
+        /**
+         * Donne le nom du joueur blanc.
+         *
+         * @return Le nom du joueur blanc.
+         */
         String getNomBlanc();
 
+        /**
+         * Donne le nom du joueur noir.
+         *
+         * @return Le nom du joueur noir.
+         */
         String getNomNoir();
     }
 
@@ -75,7 +99,10 @@ public class PartieFragment extends Fragment {
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        if (savedInstanceState != null) {
+            positionSelectionnee = savedInstanceState.getInt(KEY_POSITION_SELECTIONNEE, 0);
+        }
         View view = inflater.inflate(R.layout.fragment_partie, container, false);
         damier = view.findViewById(R.id.damier);
         txtTour = view.findViewById(R.id.txtTour);
@@ -93,11 +120,34 @@ public class PartieFragment extends Fragment {
     }
 
     @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(KEY_POSITION_SELECTIONNEE, positionSelectionnee);
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         adapterDeplacement = new DeplacementListAdapter();
         listeDeplacements.setAdapter(adapterDeplacement);
+
+        if (positionSelectionnee != 0) {
+            selectionnerPiece(positionSelectionnee);
+        }
         afficher();
+
+        if (!singletonDames.estEnConsultation() && singletonDames.getPartie().estTerminee()) {
+            afficherGagnant();
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (dialogueFin != null) {
+            dialogueFin.dismiss();
+            dialogueFin = null;
+        }
     }
 
     private void afficher() {
@@ -117,16 +167,16 @@ public class PartieFragment extends Fragment {
 
         for (int ligne = 0; ligne < Damier.TAILLE; ligne++) {
             for (int colonne = 0; colonne < Damier.TAILLE; colonne++) {
-                int numero = Damier.getNumero(ligne, colonne);
-
-                FrameLayout caseDamier = new FrameLayout(requireContext());
                 GridLayout.LayoutParams params = new GridLayout.LayoutParams();
                 params.width = 0;
                 params.height = 0;
                 params.columnSpec = GridLayout.spec(colonne, 1f);
                 params.rowSpec = GridLayout.spec(ligne, 1f);
+
+                FrameLayout caseDamier = new FrameLayout(requireContext());
                 caseDamier.setLayoutParams(params);
 
+                int numero = Damier.getNumero(ligne, colonne);
                 if (numero == 0) {
                     caseDamier.setBackgroundResource(R.drawable.case_claire);
                 } else {
@@ -162,10 +212,14 @@ public class PartieFragment extends Fragment {
             }
 
             if (pion instanceof Dame) {
+                int couleurDame = R.color.dame_noire;
+                if (pion.getCouleur() == Pion.Couleur.BLANC) {
+                    couleurDame = R.color.dame_blanche;
+                }
                 piece.setText(R.string.symbole_dame);
                 piece.setTextSize(17);
                 piece.setGravity(Gravity.CENTER);
-                piece.setTextColor(requireContext().getColor(pion.getCouleur() == Pion.Couleur.BLANC ? R.color.dame_blanche : R.color.dame_noire));
+                piece.setTextColor(requireContext().getColor(couleurDame));
             }
 
             caseDamier.addView(piece);
@@ -266,9 +320,12 @@ public class PartieFragment extends Fragment {
     }
 
     private void afficherGagnant() {
+        if (dialogueFin != null && dialogueFin.isShowing()) {
+            return;
+        }
         String gagnant = singletonDames.getPartie().getGagnant().getNom();
 
-        new AlertDialog.Builder(requireContext()).setTitle(R.string.titre_fin_partie)
+        dialogueFin = new AlertDialog.Builder(requireContext()).setTitle(R.string.titre_fin_partie)
                 .setMessage(getString(R.string.msg_fin_partie, gagnant))
                 .setCancelable(false)
                 .setPositiveButton(R.string.btn_nouvelle_partie,
