@@ -26,6 +26,7 @@ import java.util.List;
 
 /**
  * Fragment de la partie : damier, historique des coups et navigation.
+ * @author Morgane, Ian
  */
 public class PartieFragment extends Fragment {
     /** La clé pour conserver la case sélectionnée lors d'une rotation. */

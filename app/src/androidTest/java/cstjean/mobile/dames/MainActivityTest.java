@@ -25,8 +25,7 @@ public class MainActivityTest {
 
     /** La règle qui démarre l'activité d'accueil avant chaque test. */
     @Rule
-    public ActivityScenarioRule<MainActivity> activityRule =
-            new ActivityScenarioRule<>(MainActivity.class);
+    public ActivityScenarioRule<MainActivity> activityRule = new ActivityScenarioRule<>(MainActivity.class);
 
     /**
      * Teste que les deux erreurs s'affichent quand aucun nom n'est saisi.

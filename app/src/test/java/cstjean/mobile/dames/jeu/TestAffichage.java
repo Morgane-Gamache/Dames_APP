@@ -26,18 +26,16 @@ public class TestAffichage extends TestCase {
     public void testCreerAffichage() {
         damier.initialiser();
         plateau = affichage.creerAffichage(damier);
-        assertEquals("""
-                -P-P-P-P-P
-                P-P-P-P-P-
-                -P-P-P-P-P
-                P-P-P-P-P-
-                ----------
-                ----------
-                -p-p-p-p-p
-                p-p-p-p-p-
-                -p-p-p-p-p
-                p-p-p-p-p-
-                """, plateau);
+        assertEquals("-P-P-P-P-P\n" +
+                     "P-P-P-P-P-\n" +
+                     "-P-P-P-P-P\n" +
+                     "P-P-P-P-P-\n" +
+                     "----------\n" +
+                     "----------\n" +
+                     "-p-p-p-p-p\n" +
+                     "p-p-p-p-p-\n" +
+                     "-p-p-p-p-p\n" +
+                     "p-p-p-p-p-\n", plateau);
     }
 
     /**  Test pour voir l'affichage.*/

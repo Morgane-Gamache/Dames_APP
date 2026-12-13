@@ -11,6 +11,7 @@ import com.google.android.material.textfield.TextInputLayout;
 
 /**
  * Fragment d'accueil : saisie des noms des deux joueurs.
+ * @author Morgane, Ian
  */
 public class AccueilFragment extends Fragment {
     /** La zone de saisie du nom du joueur blanc. */
@@ -23,8 +24,7 @@ public class AccueilFragment extends Fragment {
     private TextInputEditText nomNoir;
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_accueil, container, false);
         layoutNomBlanc = view.findViewById(R.id.layoutNomBlanc);
         layoutNomNoir = view.findViewById(R.id.layoutNomNoir);

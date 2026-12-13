@@ -8,6 +8,8 @@ import java.util.List;
 /**
  * Singleton qui conserve la partie en cours, son historique complet et la position
  * de consultation, pour que l'état survive aux changements d'activité et de rotation.
+ *
+ * @author Morgane, Ian
  */
 public class SingletonDames {
     /** L'instance unique du singleton. */
